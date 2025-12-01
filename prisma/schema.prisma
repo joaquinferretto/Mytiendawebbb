@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Producto {
+  id           Int      @id @default(autoincrement())
+  nombre       String
+  precio       Int
+  stock        Int      @default(0)
+  imagenUrl    String?  // sigue siendo OPCIONAL
+  categoria    String
+  subcategoria String?
+  estacion     String?
+  creadoEn     DateTime @default(now())
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  nombre       String
+  email        String   @unique
+  passwordHash String
+  rol          String   // "CLIENTE" o "ADMIN"
+  activo       Boolean  @default(true) // baja lógica
+  creadoEn     DateTime @default(now())
+}
